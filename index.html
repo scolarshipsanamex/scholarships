@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CANAMEX SCHOLARSHIPS</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url('https://images.unsplash.com/photo-1607746882042-944635dfe10e') no-repeat center center/cover;
+    color: #000;
+    animation: fadeBackground 10s ease-in-out infinite alternate;
+  }
+  @keyframes fadeBackground {
+    from { opacity: 0.8; }
+    to { opacity: 1; }
+  }
+  header {
+    background-color: #ff0000;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    position: relative;
+  }
+  nav {
+    display: flex;
+    justify-content: center;
+    background-color: white;
+    border-bottom: 3px solid red;
+  }
+  nav a {
+    color: red;
+    text-decoration: none;
+    padding: 14px 20px;
+    font-weight: bold;
+    transition: background 0.3s, color 0.3s;
+  }
+  nav a:hover {
+    background-color: red;
+    color: white;
+  }
+  .flag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 50px;
+    height: 30px;
+    background: green;
+    animation: wave 2s infinite ease-in-out;
+  }
+  @keyframes wave {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(5deg); }
+    100% { transform: rotate(0deg); }
+  }
+  .notice {
+    background-color: yellow;
+    color: red;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 5px;
+    animation: blink 1s infinite;
+    display: inline-block;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  .content {
+    text-align: center;
+    margin-top: 50px;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+  .content.show {
+    opacity: 1;
+  }
+  .dialogue {
+    background-color: rgba(255,255,255,0.9);
+    border: 2px solid red;
+    padding: 20px;
+    width: 300px;
+    margin: 20px auto;
+    border-radius: 10px;
+  }
+  input, select, button {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+  }
+  button {
+    background-color: red;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  button:hover {
+    background-color: darkred;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>CANAMEX SCHOLARSHIPS</h1>
+    <div class="flag"></div>
+    <div class="notice">2142 Scholarships Left!</div>
+  </header>
+
+  <nav>
+    <a href="#" onclick="showSection('students')">Students</a>
+    <a href="#" onclick="showSection('sponsors')">Sponsors</a>
+    <a href="#" onclick="showSection('about')">About Us</a>
+    <a href="#" onclick="showSection('contact')">Contact Info</a>
+  </nav>
+
+  <div id="mainContent" class="content show">
+    <h2>Welcome to CANAMEX Scholarships</h2>
+    <p>Empowering African students to study in the US and Canada for free!</p>
+  </div>
+
+  <script>
+    function showSection(section) {
+      let content = document.getElementById('mainContent');
+      content.classList.remove('show');
+
+      setTimeout(() => {
+        if(section === 'students') {
+          content.innerHTML = `
+            <h2>Students Portal</h2>
+            <button onclick="register()">Register</button>
+            <button onclick="login()">Log In</button>
+            <button onclick="checkStatus()">Check Status</button>
+          `;
+        } else if(section === 'sponsors') {
+          content.innerHTML = `
+            <h2>Our Sponsors</h2>
+            <ul style='list-style:none;'>
+              <li><strong>Lameck Onkoba</strong> - Founder</li>
+              <li>Mary Kamau - Manager</li>
+              <li>James Otieno - CEO</li>
+              <li>Christine Wanjiru - Director</li>
+              <li>Daniel Mwangi - Trustee</li>
+            </ul>
+            <p><strong>Support the foundation through Mpesa - 0108458813</strong></p>
+          `;
+        } else if(section === 'about') {
+          content.innerHTML = `
+            <h2>About CANAMEX SCHOLARSHIPS</h2>
+            <p>CANAMEX Scholarships is a transparent and fair organization supporting bright African students to study in the US and Canada for free. No payment is required to be eligible for the scholarship.</p>
+          `;
+        } else if(section === 'contact') {
+          content.innerHTML = `
+            <h2>Contact Us</h2>
+            <p>Website: <a href='https://canamexcanada.github.io' target='_blank'>www.canamexcanada.github.io</a></p>
+            <p>Phone: +254108458813</p>
+            <p>Email: canamexscholarship.canada@gmail.com</p>
+          `;
+        } else {
+          content.innerHTML = `
+            <h2>Welcome to CANAMEX Scholarships</h2>
+            <p>Empowering African students to study in the US and Canada for free!</p>
+          `;
+        }
+
+        // Fade in again
+        content.classList.add('show');
+      }, 400);
+    }
+
+    // Dummy functions for student buttons
+    function register() {
+      alert("Registration form coming soon!");
+    }
+    function login() {
+      alert("Login portal coming soon!");
+    }
+    function checkStatus() {
+      alert("Status check feature coming soon!");
+    }
+  </script>
+</body>
+</html>
